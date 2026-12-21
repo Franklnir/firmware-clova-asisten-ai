@@ -1,0 +1,27 @@
+CLOVA XIAOZHI RUST v1.2.3 — PAKET INSTALLER LENGKAP (WINDOWS)
+==============================================================
+
+ISI FOLDER:
+- ClovaXiaozhiInstaller.exe  -> Klik 2x untuk install / update / atur Wi-Fi Clova ON+
+- firmware/                  -> Rootfs lengkap (clova-xiaozhi-rs v1.2.3 + Open Hotspot Captive Portal + clova.local mDNS + Suara Panduan Offline/Online), kernel, DTB, initrd, SHA256SUMS.txt
+- firmware/clova-xiaozhi-rs-v1.2.3-aarch64.bin -> Binary standalone jika nanti mau update lewat Web OTA (:8080)
+- drivers/                   -> Driver WinUSB / RNDIS Windows
+
+CARA FLASH CEPAT:
+1. Klik 2x ClovaXiaozhiInstaller.exe.
+2. Pilih mode:
+   - Clova ON+ baru dari pabrik -> "Fresh Install"
+   - Clova ON+ sudah Xiaozhi -> "Update Firmware"
+   - Cuma mau ganti Wi-Fi -> "Konfigurasi Wi-Fi, Xiaozhi & Integrasi Opsional Saja"
+3. Isi SSID Wi-Fi (WAJIB 2.4 GHz) dan Password Wi-Fi, lalu klik MULAI PROSES.
+4. Colok kabel USB data ke laptop, lalu cabut-colok adaptor daya Clova ON+ saat diminta installer.
+5. Setelah selesai, cabut kabel USB lalu cabut-colok listrik Clova ON+ dan tunggu ~30-40 detik.
+
+CARA BUKA WEB CONSOLE (ONLINE & OFFLINE):
+- Saat OFFLINE (belum konek Wi-Fi):
+  * Speaker akan berbunyi "tut-tut-tut" + suara panduan Bahasa Indonesia.
+  * Konek HP ke Hotspot Wi-Fi: Clova-Xiaozhi-Setup (TANPA PASSWORD / Open Wi-Fi).
+  * HP otomatis memunculkan pop-up "Masuk ke jaringan Wi-Fi" menuju http://192.168.4.1:8080/ (bisa juga buka manual http://clova.local atau http://192.168.4.1:8080).
+- Saat ONLINE (tersambung Wi-Fi rumah):
+  * Speaker menyapa "Wi-Fi terhubung. Xiaozhi siap digunakan."
+  * Cukup buka http://clova.local (otomatis diarahkan ke http://clova.local:8080/) dari HP/laptop di Wi-Fi yang sama.

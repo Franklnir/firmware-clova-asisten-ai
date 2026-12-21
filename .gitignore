@@ -1,0 +1,34 @@
+# Backups & device dumps
+backups/
+
+# Deployment script containing private VPS host/key path
+publish_ota_vps.py
+
+# Compiled binaries & installers
+*.exe
+*.dll
+clova-agent/clova-agent-arm64
+
+# Large firmware binary blobs (distribute via GitHub Releases)
+firmware/*.tar.gz
+firmware/*.cpio.gz
+firmware/*.bin
+firmware/vmlinuz-*
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*vps_key*
+
+# Temp / OS / IDE files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+2aaa1af524657165ed3e42602476d94526abfc8d1672699ca28d7b86724e35b9  clova-128m-final.dtb
+1dfce008ed29eec0353f90b1f346503219a45ab1205613e9dbd332ebb8602671  clova-xiaozhi-rs-v1.2.3-aarch64.bin
+4f0f39792febd943c243cceae9cd3d21bbec161d0d44a2a3889eeb628035e24a  clova-xiaozhi-v1.0-rootfs.tar.gz
+d67b99789b8ce67c53a49ba7005c5ad081550aa89645b9f76510ebe7222f3713  initrd-clova-installer.cpio.gz
+7f1447e678b2a2f117e1da25e1307157a7ff4d43b934582fed6b6febb116e59c  vmlinuz-6.12.32-current-meson64

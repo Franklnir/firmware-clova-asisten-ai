@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clova ON+ Flasher — 1-Klik Installer</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(59,130,246,0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59,130,246,0.35);
+  }
+  .box {
+    background: rgba(15,23,42,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .status-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+  .status-dot.ready { background: var(--green); box-shadow: 0 0 10px rgba(16,185,129,0.7); }
+  .status-dot.warn { background: var(--amber); box-shadow: 0 0 10px rgba(245,158,11,0.6); }
+  .status-text { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  .fw-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .btn-main {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s, background 0.15s;
+    margin-top: 6px;
+  }
+  .btn-main:hover:not(:disabled) { background: linear-gradient(135deg, #1d4ed8, #2563eb); transform: translateY(-1px); }
+  .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sub {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sub:hover { border-color: #64748b; color: #fff; }
+  .progress-wrap { display: none; margin-top: 16px; }
+  .progress-bar-bg {
+    height: 12px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    transition: width 0.25s ease;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-top: 8px;
+    color: #cbd5e1;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .step {
+    font-size: 11px;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 8px;
+    background: rgba(15,23,42,0.7);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .step.active { border-color: var(--accent); color: #93c5fd; background: rgba(59,130,246,0.14); }
+  .step.done { border-color: var(--green); color: #6ee7b7; background: rgba(16,185,129,0.14); }
+  .alert-done {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.45);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .alert-err {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #fecaca;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    color: #93c5fd;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Clova ON+ Flasher</h1>
+      <span class="pill">1-Klik USB Installer</span>
+    </div>
+
+    <div class="box">
+      <div class="label">1. Koneksi USB Clova ON+</div>
+      <div class="row" style="justify-content:flex-start;">
+        <span id="usbDot" class="status-dot"></span>
+        <div id="usbText" class="status-text">Memeriksa kabel USB...</div>
+      </div>
+      <div class="fw-meta">Colokkan kabel USB-A dari PC ke Clova ON+ (jika perlu, cabut &amp; colok ulang power).</div>
+    </div>
+
+    <div class="box">
+      <div class="row">
+        <div>
+          <div class="label">2. File Firmware (.bin)</div>
+          <div id="fwName" class="status-text">Mencari file .bin...</div>
+          <div id="fwMeta" class="fw-meta"></div>
+        </div>
+        <button type="button" class="btn-sub" onclick="refreshInfo()">Muat Ulang</button>
+      </div>
+    </div>
+
+    <button id="btnFlash" type="button" class="btn-main" disabled onclick="startFlash()">
+      Mulai Flash Firmware
+    </button>
+
+    <div id="progressWrap" class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-info">
+        <span id="progressMsg">Menyiapkan...</span>
+        <strong id="progressPct">0%</strong>
+      </div>
+      <div class="steps">
+        <div id="st1" class="step">1. Verifikasi</div>
+        <div id="st2" class="step">2. RAM Boot</div>
+        <div id="st3" class="step">3. USB Net</div>
+        <div id="st4" class="step">4. NAND Flash</div>
+      </div>
+    </div>
+
+    <div id="doneBox" class="alert-done">
+      <strong style="color:#6ee7b7;font-size:14.5px;">&#10003; Flash Firmware Selesai &amp; Terverifikasi!</strong>
+      <div style="margin-top:6px;">
+        <strong>PENTING:</strong> Cabut kabel USB dari PC lalu colok Clova ON+ ke adaptor charger 5V biasa. Tunggu ~30 detik sampai lampu berubah <strong>ungu</strong>. Langkah selanjutnya:
+        <ol style="margin:8px 0 0 18px;padding:0;">
+          <li>Silakan masuk ke <strong><a href="https://xiaozhiscig.biz.id" target="_blank" rel="noopener" style="color:#93c5fd;">https://xiaozhiscig.biz.id</a></strong> dan login ke akun Anda.</li>
+          <li>Buka menu <strong>Clova</strong>, klik <strong>Generate Link</strong>, lalu <strong>Salin Link</strong> tersebut.</li>
+          <li>Sambungkan Wi-Fi HP/PC ke hotspot <strong>Clova-Xiaozhi-Setup</strong> lalu buka <strong>http://192.168.4.1</strong>.</li>
+          <li>Pilih Wi-Fi rumah (2.4 GHz), <strong>tempel (paste) Link</strong> dari <strong>xiaozhiscig.biz.id</strong> di kolom konfigurasi Wi-Fi, lalu simpan.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div id="errBox" class="alert-err"></div>
+
+    <div class="footer">
+      <span id="zadigWrap">
+        <button type="button" class="link-btn" onclick="openZadig()">Driver WinUSB (Zadig)</button>
+      </span>
+      <button type="button" class="link-btn" style="color:#94a3b8;" onclick="quitApp()">Tutup Installer</button>
+    </div>
+  </div>
+
+<script>
+let currentBin = '';
+let isRunning = false;
+let currentState = 'idle';
+
+async function refreshInfo() {
+  try {
+    const r = await fetch('/api/firmware');
+    const d = await r.json();
+    if (d.found) {
+      currentBin = d.path;
+      document.getElementById('fwName').textContent = d.filename;
+      document.getElementById('fwMeta').textContent =
+        `Versi v${d.version} • ${d.size_mb} MB • Terenkripsi & Terverifikasi`;
+    } else {
+      currentBin = '';
+      document.getElementById('fwName').textContent = 'File firmware .bin tidak ditemukan';
+      document.getElementById('fwMeta').textContent =
+        'Letakkan file clova-xiaozhi-*.bin di folder yang sama dengan installer ini.';
+    }
+    if (!d.has_zadig) {
+      document.getElementById('zadigWrap').style.visibility = 'hidden';
+    }
+  } catch (e) {}
+}
+
+async function pollStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const s = await r.json();
+    isRunning = s.state === 'running';
+    currentState = s.state || 'idle';
+
+    const dot = document.getElementById('usbDot');
+    const usbText = document.getElementById('usbText');
+    if (s.state === 'running') {
+      dot.className = 'status-dot ready';
+      usbText.textContent = 'Sedang memproses flash via USB... Jangan cabut kabel!';
+    } else if (s.state === 'done') {
+      dot.className = 'status-dot ready';
+      usbText.textContent = 'Flash selesai — Clova ON+ sedang booting otomatis.';
+    } else {
+      usbText.textContent = s.usb_message || 'Menunggu USB...';
+      if (s.usb_mode === 'uboot' || s.usb_mode === 'ram_linux') {
+        dot.className = 'status-dot ready';
+      } else if (s.usb_mode === 'needs_driver') {
+        dot.className = 'status-dot warn';
+      } else {
+        dot.className = 'status-dot';
+      }
+    }
+
+    const btn = document.getElementById('btnFlash');
+    const canStart = (s.state === 'done') || (!isRunning && !!currentBin && (s.usb_mode === 'uboot' || s.usb_mode === 'ram_linux'));
+    btn.disabled = !canStart;
+    btn.textContent = isRunning ? 'Sedang Flash Firmware...' : (s.state === 'done' ? 'Siapkan Flash Perangkat Lain' : 'Mulai Flash Firmware');
+
+    const pWrap = document.getElementById('progressWrap');
+    const doneBox = document.getElementById('doneBox');
+    const errBox = document.getElementById('errBox');
+
+    if (s.state === 'running' || s.state === 'done' || s.state === 'error') {
+      pWrap.style.display = 'block';
+      document.getElementById('progressFill').style.width = `${s.percent || 0}%`;
+      document.getElementById('progressPct').textContent = `${s.percent || 0}%`;
+      document.getElementById('progressMsg').textContent = s.message || '';
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('st' + i);
+        el.className = 'step' + (i < s.step || s.state === 'done' ? ' done' : (i === s.step ? ' active' : ''));
+      }
+    }
+    doneBox.style.display = s.state === 'done' ? 'block' : 'none';
+    if (s.state === 'error') {
+      errBox.style.display = 'block';
+      errBox.textContent = 'Gagal: ' + (s.error || 'Terjadi kesalahan saat flash.');
+    } else {
+      errBox.style.display = 'none';
+    }
+  } catch (e) {}
+}
+
+async function startFlash() {
+  if (isRunning) return;
+  if (currentState === 'done') {
+    await fetch('/api/reset', {method: 'POST'});
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('doneBox').style.display = 'none';
+    document.getElementById('errBox').style.display = 'none';
+    pollStatus();
+    return;
+  }
+  if (!currentBin) return;
+  document.getElementById('errBox').style.display = 'none';
+  document.getElementById('doneBox').style.display = 'none';
+  const r = await fetch('/api/flash', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({path: currentBin})
+  });
+  const d = await r.json();
+  if (!d.ok) {
+    const errBox = document.getElementById('errBox');
+    errBox.style.display = 'block';
+    errBox.textContent = 'Gagal memulai: ' + (d.error || 'unknown error');
+  }
+  pollStatus();
+}
+
+async function openZadig() {
+  await fetch('/api/zadig', {method: 'POST'});
+}
+
+async function quitApp() {
+  try { await fetch('/api/quit', {method: 'POST'}); } catch (e) {}
+  window.close();
+}
+
+refreshInfo();
+pollStatus();
+setInterval(pollStatus, 1000);
+</script>
+</body>
+</html>
